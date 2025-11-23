@@ -1,0 +1,51 @@
+{% extends "mailing/base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <div class="text-center mb-5">
+        <h1 class="display-5">📬 Добро пожаловать в Сервис рассылок</h1>
+        <p class="lead text-muted">Статистика по рассылкам и получателям</p>
+    </div>
+
+    <div class="row text-center">
+        <!-- Общее количество рассылок -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Всего рассылок</h5>
+                    <p class="display-6 text-primary">{{ total_mailings }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Активные рассылки -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Активных рассылок</h5>
+                    <p class="display-6 text-success">{{ active_mailings }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уникальные получатели -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-info h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Уникальных получателей</h5>
+                    <p class="display-6 text-info">{{ unique_clients }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Быстрые ссылки -->
+    <div class="text-center mt-5">
+        <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-primary btn-lg me-3">
+            <i class="bi bi-envelope"></i> Сообщения
+        </a>
+        <a href="{% url 'mailing:mailing_list' %}" class="btn btn-outline-primary btn-lg ms-3">
+            <i class="bi bi-megaphone"></i> Рассылки
+        </a>
+    </div>
+{% endblock %}

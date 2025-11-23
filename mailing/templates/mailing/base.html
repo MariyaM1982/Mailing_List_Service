@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Панель рассылок{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 20px;
+            background-color: #f8f9fa;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 rounded">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'mailing:home' %}">
+                    <i class="bi bi-envelope-fill"></i> Сервис рассылок
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'message_list' %}active{% endif %}"
+                               href="{% url 'mailing:message_list' %}">
+                                <i class="bi bi-envelope"></i> Сообщения
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'mailing_list' or request.resolver_match.url_name == 'mailing_create' or request.resolver_match.url_name == 'mailing_edit' %}active{% endif %}"
+                               href="{% url 'mailing:mailing_list' %}">
+                                <i class="bi bi-megaphone"></i> Рассылки
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- Кнопка "Создать рассылку" справа -->
+                    <div class="d-flex">
+                        <a href="{% url 'mailing:mailing_create' %}" class="btn btn-light btn-sm">
+                            <i class="bi bi-plus-circle"></i> Создать рассылку
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Уведомления -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Основное содержимое -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Подвал -->
+        <div class="footer">
+            &copy; 2025 — Система управления email-рассылками
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

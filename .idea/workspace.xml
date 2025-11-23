@@ -4,17 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b3ac97ad-0e19-4dda-a488-6f63acc4cb30" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/Mailing_List_Service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing/apps.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing/models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing/urls.py" afterDir="false" />
+    <list default="true" id="b3ac97ad-0e19-4dda-a488-6f63acc4cb30" name="Changes" comment="initial project">
+      <change afterPath="$PROJECT_DIR$/.env.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/config/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/admin.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/templates/mailing/base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/templates/mailing/home.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/templates/mailing/message_confirm_delete.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/templates/mailing/message_form.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/templates/mailing/message_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/tests.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mailing/views.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/manage.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mailing/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/mailing/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mailing/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/mailing/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,10 +33,16 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -41,17 +55,21 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.Ruserver.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "develop",
     "last_opened_file_path": "C:/Users/akady/PycharmProjects/Mailing_List_Service"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\akady\PycharmProjects\Mailing_List_Service" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\akady\PycharmProjects\Mailing_List_Service\mailing" />
     </key>
   </component>
   <component name="RunManager">
@@ -94,6 +112,19 @@
       <option name="presentableId" value="Default" />
       <updated>1763901947738</updated>
     </task>
+    <task id="LOCAL-00001" summary="initial project">
+      <option name="closed" value="true" />
+      <created>1763910319817</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1763910319817</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="initial project" />
+    <option name="LAST_COMMIT_MESSAGE" value="initial project" />
   </component>
 </project>
