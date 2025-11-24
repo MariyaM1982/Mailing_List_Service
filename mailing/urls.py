@@ -18,4 +18,7 @@ urlpatterns = [
     path('mailings/delete/<int:pk>/', views.mailing_delete, name='mailing_delete'),
     path('mailings/send/<int:pk>/', views.send_mailing_view, name='send_mailing'),
     path('mailings/<int:pk>/', views.mailing_detail, name='mailing_detail'),
+
+    path('manager/mailings/', views.manager_mailing_list, name='manager_mailing_list'),
+    path('manager/mailings/disable/<int:pk>/', views.disable_mailing, name='disable_mailing'),
 ]

@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'crispy_forms',
     'crispy_bootstrap5',
+    'django_apscheduler',
     'mailing',
 ]
 MIDDLEWARE = [
@@ -155,16 +156,21 @@ AUTHENTICATION_BACKENDS = [
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
+# Настройки allauth — актуальные и совместимые
+ACCOUNT_LOGIN_METHODS = ['email']  # Вход по email
+
+# Поля при регистрации: email (обязательный), email2 (подтверждение), пароли
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'email2*', 'password1*', 'password2*']
+
+# Обязательно: требовать подтверждение email
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+
+# Не требует username
+ACCOUNT_USERNAME_REQUIRED = False
+
+# Дополнительно (рекомендуется)
 ACCOUNT_AUTHENTICATION_METHOD = 'email'
 ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_EMAIL_VERIFICATION = 'mandatory'  # Требовать подтверждение email
-ACCOUNT_USERNAME_REQUIRED = False
-ACCOUNT_SIGNUP_EMAIL_ENTER_TWICE = True
-ACCOUNT_SESSION_REMEMBER = True
-ACCOUNT_USER_MODEL_USERNAME_FIELD = None
-
-# Автоматический вход после подтверждения email
-ACCOUNT_EMAIL_CONFIRMATION_AUTHENTICATED_REDIRECT_URL = '/'
 
 # URL после входа/выхода
 LOGIN_REDIRECT_URL = '/'
@@ -173,4 +179,19 @@ LOGOUT_REDIRECT_URL = '/'
 
 # Для тестов — вывод в консоль
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# Кеширование
+CACHES = {
+    'default': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': 'redis://127.0.0.1:6379/1',
+        'OPTIONS': {
+            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        }
+    }
+}
+
+# Сессии тоже через Redis (опционально)
+SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
+SESSION_CACHE_ALIAS = 'default'
 
