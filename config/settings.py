@@ -170,11 +170,6 @@ ACCOUNT_EMAIL_CONFIRMATION_AUTHENTICATED_REDIRECT_URL = '/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
-# Шаблоны allauth будут переопределены нами
-ACCOUNT_FORMS = {
-    'login': 'accounts/forms.LoginForm',
-    'signup': 'accounts/forms.SignupForm',
-}
 
 # Для тестов — вывод в консоль
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
