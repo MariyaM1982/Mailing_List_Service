@@ -1,0 +1,81 @@
+{% extends "mailing/base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <div class="text-center mb-5">
+        <h1 class="display-5">📬 Добро пожаловать, {{ user.email }}!</h1>
+        <p class="lead text-muted">Статистика по вашим рассылкам</p>
+    </div>
+
+    <div class="row text-center">
+        <!-- Всего рассылок -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Всего рассылок</h5>
+                    <p class="display-6 text-primary">{{ total_mailings }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Активных -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Активных</h5>
+                    <p class="display-6 text-success">{{ active_mailings }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Успешных попыток -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Успешных отправок</h5>
+                    <p class="display-6 text-success">{{ successful_attempts }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ошибок -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-danger h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Ошибок</h5>
+                    <p class="display-6 text-danger">{{ failed_attempts }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уникальные получатели -->
+        <div class="col-md-6 mb-4">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h5 class="card-title">Уникальных получателей</h5>
+                    <p class="display-6 text-info">{{ unique_clients }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Всего отправлено писем -->
+        <div class="col-md-6 mb-4">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Всего отправлено</h5>
+                    <p class="display-6 text-warning">{{ total_sent }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Быстрые ссылки -->
+    <div class="text-center mt-5">
+        <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-primary btn-lg me-3">
+            <i class="bi bi-envelope"></i> Сообщения
+        </a>
+        <a href="{% url 'mailing:mailing_list' %}" class="btn btn-outline-primary btn-lg ms-3">
+            <i class="bi bi-megaphone"></i> Рассылки
+        </a>
+    </div>
+{% endblock %}

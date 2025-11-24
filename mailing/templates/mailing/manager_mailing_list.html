@@ -1,0 +1,34 @@
+{% extends "mailing/base.html" %}
+{% block title %}Все рассылки (Менеджер){% endblock %}
+
+{% block content %}
+    <h2>📋 Все рассылки</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Владелец</th>
+                <th>Сообщение</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mailing in mailings %}
+            <tr>
+                <td>{{ mailing.id }}</td>
+                <td>{{ mailing.owner.email }}</td>
+                <td>{{ mailing.message.subject }}</td>
+                <td>{{ mailing.get_status_display }}</td>
+                <td>
+                    {% if mailing.status == 'started' %}
+                        <a href="{% url 'mailing:disable_mailing' mailing.pk %}" class="btn btn-sm btn-warning">Отключить</a>
+                    {% else %}
+                        <span class="badge bg-secondary">Остановлена</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

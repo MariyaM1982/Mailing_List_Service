@@ -1,0 +1,49 @@
+{% extends "mailing/base.html" %}
+{% block title %}Рассылка №{{ mailing.id }}{% endblock %}
+
+{% block content %}
+    <h2>📬 Рассылка №{{ mailing.id }}</h2>
+    <p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+    <p><strong>Старт:</strong> {{ mailing.start_datetime|date:"d.m.Y H:i" }}</p>
+    <p><strong>Окончание:</strong> {{ mailing.end_datetime|date:"d.m.Y H:i" }}</p>
+    <p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
+
+    <h4>Получатели:</h4>
+    <ul>
+        {% for client in mailing.clients.all %}
+        <li>{{ client.full_name }} ({{ client.email }})</li>
+        {% empty %}
+        <li>Нет получателей</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'mailing:send_mailing' mailing.pk %}" class="btn btn-primary mb-3">
+        <i class="bi bi-send"></i> Отправить сейчас
+    </a>
+
+    <h4>Попытки отправки</h4>
+    {% if mailing.logs.all %}
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Ответ сервера</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in mailing.logs.all %}
+                <tr class="{% if log.status == 'failed' %}table-danger{% endif %}">
+                    <td>{{ log.sent_at|date:"d.m.Y H:i:s" }}</td>
+                    <td>{{ log.get_status_display }}</td>
+                    <td>{{ log.server_response|default:"-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Попытки отправки ещё не были выполнены.</p>
+    {% endif %}
+
+    <a href="{% url 'mailing:mailing_list' %}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}
